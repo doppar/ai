@@ -63,5 +63,12 @@
         "allow-plugins": {
             "codewithkyrian/platform-package-installer": true
         }
+    },
+    "extra": {
+        "doppar": {
+            "launchers": [
+                "Doppar\\AI\\AILauncher"
+            ]
+        }
     }
 }
