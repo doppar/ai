@@ -1,5 +1,14 @@
 # Release Notes
 
+## v4.1.2 - 2026-12-23
+
+### What's Changed
+
+* ci: test on PHP 8.6 by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/47
+* Register the launcher for package discovery by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/48
+
+**Full Changelog**: https://github.com/doppar/ai/compare/v4.1.0...v4.1.2
+
 ## v4.1.0 - 2026-09-25
 
 ### What's Changed
@@ -65,7 +74,7 @@
 
 ### What's Changed
 
-* Updated options params index [max_tokens] to [max_output_tokens] #33 by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/34
+* Updated options params index \[max_tokens\] to \[max_output_tokens\] #33 by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/34
 
 **Full Changelog**: https://github.com/doppar/ai/compare/v1.1.2...v1.1.3
 
@@ -73,7 +82,7 @@
 
 ### What's Changed
 
-* [Agent] Fix package by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/32
+* \[Agent\] Fix package by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/32
 
 **Full Changelog**: https://github.com/doppar/ai/compare/v1.1.1...v1.1.2
 
@@ -89,8 +98,8 @@
 
 ### What's Changed
 
-* [Claude] Support claude/anthropic by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/30
-* [SelfHost] Use Generic Bridge instead of LMStudio by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/29
+* \[Claude\] Support claude/anthropic by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/30
+* \[SelfHost\] Use Generic Bridge instead of LMStudio by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/29
 
 **Full Changelog**: https://github.com/doppar/ai/compare/v1.0.0...v1.1.0
 
@@ -99,10 +108,10 @@
 ### What's Changed
 
 * add translation by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/1
-* [Query] [ Question] add query::() and questions function by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/2
+* \[Query\] \[ Question\] add query::() and questions function by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/2
 * Adding ZERO_SHOT_CLASSIFICATION by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/3
 * Adding support for FILL_MASK by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/4
-* [Refactor] Tasks Factory by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/6
+* \[Refactor\] Tasks Factory by [@rrr63](https://github.com/rrr63) in https://github.com/doppar/ai/pull/6
 * adding support for Image identifier by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/10
 * Adding support TEXT_CLASSIFICATION by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/5
 * Adding support for Summarization by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/7
