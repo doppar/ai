@@ -1,5 +1,13 @@
 # Release Notes
 
+## v4.1.3 - 2026-12-31
+
+### What's Changed
+
+* Keep the embedding model loaded between texts by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/49
+
+**Full Changelog**: https://github.com/doppar/ai/compare/v4.1.2...v4.1.3
+
 ## v4.1.2 - 2026-12-23
 
 ### What's Changed
