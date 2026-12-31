@@ -14,6 +14,13 @@ class Embedding implements TaskInterface
     const TASK = TaskEnum::EMBEDDING;
 
     /**
+     * The loaded models by name, because loading one takes far longer than embedding a text.
+     *
+     * @var array<string, callable>
+     */
+    private static array $embedders = [];
+
+    /**
      * Execute the embedding pipeline.
      *
      * @param mixed $datas  Input data and parameters.
@@ -38,7 +45,7 @@ class Embedding implements TaskInterface
         // own — embeddings are produced by the "feature-extraction" task.
         // TaskEnum::EMBEDDING stays the public-facing task name; only the
         // pipeline() call underneath needs the library's real task string.
-        $embedder = pipeline(TaskEnum::FEATURE_EXTRACTION->value, $datas['model']);
+        $embedder = self::$embedders[$datas['model']] ??= pipeline(TaskEnum::FEATURE_EXTRACTION->value, $datas['model']);
 
         // Without pooling, feature-extraction returns one vector per token,
         // which isn't comparable between texts of different lengths. Mean
