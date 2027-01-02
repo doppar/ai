@@ -1,5 +1,13 @@
 # Release Notes
 
+## v4.1.4 - 2027-01-02
+
+### What's Changed
+
+* Accept models that are newer than the built-in list by [@techmahedy](https://github.com/techmahedy) in https://github.com/doppar/ai/pull/50
+
+**Full Changelog**: https://github.com/doppar/ai/compare/v4.1.3...v4.1.4
+
 ## v4.1.3 - 2026-12-31
 
 ### What's Changed
