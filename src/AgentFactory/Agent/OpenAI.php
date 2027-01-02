@@ -3,6 +3,9 @@
 namespace Doppar\AI\AgentFactory\Agent;
 
 use Symfony\AI\Platform\Platform;
+use Symfony\AI\Platform\Bridge\OpenAi\Gpt;
+use Symfony\AI\Platform\Bridge\OpenAi\Embeddings;
+use Symfony\AI\Platform\Bridge\OpenAi\ModelCatalog;
 use Symfony\AI\Platform\Bridge\OpenAi\PlatformFactory;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -23,6 +26,7 @@ class OpenAI extends AbstractAgent
     ): Platform {
         return PlatformFactory::create(
             apiKey: $key,
+            modelCatalog: new ModelCatalog($this->describeNewModel(new ModelCatalog(), $model, Gpt::class, Embeddings::class)),
             eventDispatcher: $eventDispatcher,
         );
     }

@@ -4,6 +4,8 @@ namespace Doppar\AI\AgentFactory\Agent;
 
 use InvalidArgumentException;
 use RuntimeException;
+use Symfony\AI\Platform\Capability;
+use Symfony\AI\Platform\ModelCatalog\ModelCatalogInterface;
 use Symfony\AI\Platform\PlatformInterface;
 use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
@@ -124,6 +126,48 @@ abstract class AbstractAgent implements AgentInterface
         array $config,
         EventDispatcherInterface $eventDispatcher
     ): PlatformInterface;
+
+    /**
+     * Describe a model that is newer than the catalog of the provider.
+     *
+     * @param ModelCatalogInterface $catalog
+     * @param string $model
+     * @param class-string $chat
+     * @param class-string|null $embeddings
+     * @return array<string, array{class: string, capabilities: list<Capability>}>
+     */
+    protected function describeNewModel(
+        ModelCatalogInterface $catalog,
+        string $model,
+        string $chat,
+        ?string $embeddings = null
+    ): array {
+        $name = explode('?', $model, 2)[0];
+
+        if (isset($catalog->getModels()[$name])) {
+            return [];
+        }
+
+        if (null !== $embeddings && str_contains($name, 'embedding')) {
+            return [$name => [
+                'class' => $embeddings,
+                'capabilities' => [Capability::INPUT_TEXT, Capability::INPUT_MULTIPLE, Capability::EMBEDDINGS],
+            ]];
+        }
+
+        return [$name => [
+            'class' => $chat,
+            'capabilities' => [
+                Capability::INPUT_MESSAGES,
+                Capability::INPUT_IMAGE,
+                Capability::INPUT_PDF,
+                Capability::OUTPUT_TEXT,
+                Capability::OUTPUT_STREAMING,
+                Capability::OUTPUT_STRUCTURED,
+                Capability::TOOL_CALLING,
+            ],
+        ]];
+    }
 
     /**
      * Sets and hydrates messages for the model invocation.
