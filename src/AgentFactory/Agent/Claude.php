@@ -3,6 +3,8 @@
 namespace Doppar\AI\AgentFactory\Agent;
 
 use Symfony\AI\Platform\Platform;
+use Symfony\AI\Platform\Bridge\Anthropic\Claude as ClaudeModel;
+use Symfony\AI\Platform\Bridge\Anthropic\ModelCatalog;
 use Symfony\AI\Platform\Bridge\Anthropic\PlatformFactory;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -23,6 +25,7 @@ class Claude extends AbstractAgent
     ): Platform {
         return PlatformFactory::create(
             apiKey: $key,
+            modelCatalog: new ModelCatalog($this->describeNewModel(new ModelCatalog(), $model, ClaudeModel::class)),
             eventDispatcher: $eventDispatcher,
         );
     }
