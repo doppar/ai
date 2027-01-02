@@ -591,13 +591,15 @@ class Agent
         $files = glob(lang_path($langFrom) . '/*');
         $results = [];
         foreach ($files as $file) {
-            $content = file_get_contents($file);
-            $results[] = $this->translate($langFrom, $langTo, $content);
-            $results[count($results) - 1] = str_replace(['```php', '```'], '', $results[count($results) - 1]);
-            if (strpos($results[count($results) - 1], "\n") === 0) {
-                $results[count($results) - 1] = substr($results[count($results) - 1], 1);
+            $translation = $this->translate($langFrom, $langTo, (string) file_get_contents($file));
+            $translation = str_replace(['```php', '```'], '', is_string($translation) ? $translation : implode("\n", $translation));
+
+            if (str_starts_with($translation, "\n")) {
+                $translation = substr($translation, 1);
             }
-            file_put_contents(lang_path($langTo) . DIRECTORY_SEPARATOR . basename($file), $results[count($results) - 1]);
+
+            file_put_contents(lang_path($langTo) . DIRECTORY_SEPARATOR . basename($file), $translation);
+            $results[] = $translation;
         }
 
         return $results;
